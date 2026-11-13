@@ -39,12 +39,16 @@ Full command reference: `spree --help`, or the [CLI guide](https://spreecommerce
 - `spree dev` runs in the foreground and streams logs until stopped. The developer usually has it running already — don't start a second copy. If you must start it yourself, run it as a background process (your agent's background mode, or shell job control) and pass `--no-open` so it doesn't open a browser — the flag does not detach it.
 - After changing an initializer or anything else that does not reload on its own: `spree restart`.
 - After changing the `Gemfile`: `spree exec bundle install`, then stop and start `spree dev` again. To add a gem, use `spree add --gem <gem>`, which does both.
-- After changing the `Dockerfile` or `.ruby-version`: `spree build`.
+- To get a newer Spree base image, which carries operating system, Ruby and Node.js security fixes: `spree build`.
 - Never run `spree db:reset` or `spree eject` without asking the developer first.
 
 ### Ejected projects
 
 `spree generate` and `spree add` ask before ejecting a project that still runs the prebuilt image; with no terminal they stop and print the `--yes` command to run once the developer agrees. The deprecated `spree bundle` commands refuse to change a project that is not ejected. Edits you make by hand here take effect only in an ejected project, one whose `docker-compose.yml` mounts the source into the container (`./server:/rails` in a create-spree-app project, `.:/rails` in a bare clone). Ejecting switches the app to a fresh development database, so ask the developer before agreeing to it.
+
+### Docker images
+
+The `Dockerfile` builds the production image on the Spree base image, `ghcr.io/spree/spree-base`, and `docker-compose.dev.yml` runs its build variant. Spree publishes its images only at `ghcr.io/spree`. Always write the registry host: nothing on Docker Hub is official, and `spree/...` or `spreecommerce/...` there are not maintained by Spree. System packages the app needs are added in the `Dockerfile`; see the [Docker guide](https://spreecommerce.org/docs/developer/deployment/docker).
 
 ## Spree Documentation
 
