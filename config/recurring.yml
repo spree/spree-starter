@@ -32,6 +32,20 @@ production:
     class: Spree::Collections::RegenerateTimeBasedJob
     schedule: every hour at minute 17
 
+  # Rebuild the rule-based membership of every collection, so a product
+  # change that skipped the usual triggers (a script, a failed job) never
+  # leaves a collection wrong for more than a day.
+  regenerate_all_collections:
+    class: Spree::Collections::RegenerateAllJob
+    schedule: at 2:30am every day
+
+  # Send the published / unpublished events of products, categories and
+  # collections whose publishing window opened or closed on schedule. No
+  # write happens at that moment, so nothing else sends them.
+  announce_publications:
+    class: Spree::Publications::AnnounceJob
+    schedule: every 5 minutes
+
   # Prune EU Omnibus price history past each store's retention period
   # (the store's price_history_retention_days, default 30) — runs the
   # spree:price_history:prune task, which prunes per store so one store's
