@@ -18,7 +18,7 @@
 # Getting a newer base image (security fixes): `spree build`.
 
 x-app: &app
-  image: ghcr.io/spree/spree-base:6.1-build
+  image: ghcr.io/spree/spree-base:6-build
   depends_on:
     postgres:
       condition: service_healthy
