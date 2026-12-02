@@ -39,7 +39,7 @@ Full command reference: `spree --help`, or the [CLI guide](https://spreecommerce
 - `spree dev` runs in the foreground and streams logs until stopped. The developer usually has it running already — don't start a second copy. If you must start it yourself, run it as a background process (your agent's background mode, or shell job control) and pass `--no-open` so it doesn't open a browser — the flag does not detach it.
 - After changing an initializer or anything else that does not reload on its own: `spree restart`.
 - After changing the `Gemfile`: `spree exec bundle install`, then stop and start `spree dev` again. To add a gem, use `spree add --gem <gem>`, which does both.
-- To get a newer Spree base image, which carries operating system, Ruby and Node.js security fixes: `spree build`.
+- To get a newer Spree base image, which carries operating system, Ruby and Node.js security fixes: `spree build`. When `spree dev` reports a newer base image, tell the developer.
 - Never run `spree db:reset` or `spree eject` without asking the developer first.
 
 ### Ejected projects
@@ -49,6 +49,8 @@ Full command reference: `spree --help`, or the [CLI guide](https://spreecommerce
 ### Docker images
 
 The `Dockerfile` builds the production image on the Spree base image, `ghcr.io/spree/spree-base`, and `docker-compose.dev.yml` runs its build variant. Spree publishes its images only at `ghcr.io/spree`. Always write the registry host: nothing on Docker Hub is official, and `spree/...` or `spreecommerce/...` there are not maintained by Spree. System packages the app needs are added in the `Dockerfile`; see the [Docker guide](https://spreecommerce.org/docs/developer/deployment/docker).
+
+The tag `spree-base:6` serves every Spree 6 release and is rebuilt every week. Docker keeps using its cached copy until it pulls, so build production images with `docker build --pull` (or `spree build --production`), in CI and on deploy, or a rebuild ships the old base.
 
 ## Spree Documentation
 
