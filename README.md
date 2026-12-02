@@ -43,7 +43,7 @@ Run commands through the Spree CLI, never through `bin/rails` or `bundle` direct
 
 ## Coding agents
 
-[`AGENTS.md`](AGENTS.md) holds the instructions for coding agents such as Claude Code, Codex, Cursor and Copilot. It is the only agent instruction file in the repository. Claude Code 2.1.281 and later reads `AGENTS.md` when a project has no `CLAUDE.md`, and most sessions do from 2.1.277. Point any tool that does not read `AGENTS.md` on its own at it.
+[`AGENTS.md`](AGENTS.md) holds the instructions for coding agents such as Claude Code, Codex, Cursor and Copilot. It is the only agent instruction file in the repository. Claude Code 2.1.281 and later reads `AGENTS.md` when a project has no `CLAUDE.md`, and most sessions do from 2.1.277. A personal `CLAUDE.local.md` counts as a `CLAUDE.md`: if you keep one, set **Project instructions** to `claude-md-and-agents-md` in `/config`, so Claude Code reads both. Point any tool that does not read `AGENTS.md` on its own at it.
 
 For deeper Spree knowledge, install the [Spree agent skills](https://spreecommerce.org/docs/developer/agentic/agent-skills) with the Spree CLI. It picks the skills release that matches this project's Spree version:
 
