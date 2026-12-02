@@ -1,6 +1,6 @@
 # Spree Commerce API
 
-Instructions for coding agents working on this Rails application, powered by [Spree Commerce](https://spreecommerce.org) 6. This is the only instruction file: every agent reads `AGENTS.md`.
+Instructions for coding agents working on this Rails application, powered by [Spree Commerce](https://spreecommerce.org) 6. This is the only agent instruction file in the repository. A tool that does not read `AGENTS.md` on its own needs to be pointed at it.
 
 In a project created with `create-spree-app` this app lives in `server/`, and the project root (the directory above it) has its own `AGENTS.md` covering the whole project.
 
