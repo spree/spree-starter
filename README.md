@@ -39,11 +39,11 @@ Start with the [Customization Guide](https://spreecommerce.org/docs/developer/cu
 - extensions
 - decorators, as a last resort
 
-Run commands through the Spree CLI, never through `bin/rails` or `bundle` directly. For example, `spree generate subscriber`, `spree migrate` and `spree rspec`.
+Run commands through the Spree CLI, never through `bin/rails` or `bundle` directly. For example, `spree generate subscriber`, `spree migrate` and `spree test`.
 
 ## Coding agents
 
-[`AGENTS.md`](AGENTS.md) holds the instructions for coding agents such as Claude Code, Codex, Cursor and Copilot. `CLAUDE.md` imports it.
+[`AGENTS.md`](AGENTS.md) holds the instructions for coding agents such as Claude Code, Codex, Cursor and Copilot. It is the only instruction file: Claude Code reads `AGENTS.md` when a project has no `CLAUDE.md`.
 
 For deeper Spree knowledge, install the [Spree agent skills](https://spreecommerce.org/docs/developer/agentic/agent-skills):
 
