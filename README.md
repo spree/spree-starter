@@ -69,9 +69,12 @@ Every release of this repository is published as [`ghcr.io/spree/spree`](https:/
 The image holds this application with the Store and Admin APIs, the MCP server, the Admin Dashboard and Seller Panel, and background jobs. It needs Postgres; [`docker-compose.yml`](docker-compose.yml) runs it with Postgres and Mailpit:
 
 ```bash
-cp .env.example .env   # then set SECRET_KEY_BASE, e.g. to the output of: openssl rand -hex 64
+cp .env.example .env
+echo "SECRET_KEY_BASE=$(openssl rand -hex 64)" >> .env
 docker compose up
 ```
+
+`SECRET_KEY_BASE` has no default. It signs admin and customer API tokens, secret API keys and file URLs, so anyone who knows it controls the store. `docker compose up` stops with an error until it is set.
 
 The API then listens on <http://localhost:3000> and the Admin Dashboard on <http://localhost:3000/dashboard>.
 
