@@ -35,7 +35,8 @@ x-app: &app
     # so native-dev values in .env (env_file above) can't leak into the container.
     DATABASE_HOST: postgres
     DATABASE_USERNAME: postgres
-    SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+    # SECRET_KEY_BASE comes from .env when it is set there. Without one,
+    # development uses a secret Rails generates in tmp/local_secret.txt.
     # Active Record encryption keys (see .env.example) — without them Spree
     # stores webhook signing keys, gateway customer ids and OAuth tokens in plain text.
     ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: ${ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY:-}
