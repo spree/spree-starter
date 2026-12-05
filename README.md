@@ -74,7 +74,7 @@ echo "SECRET_KEY_BASE=$(openssl rand -hex 64)" >> .env
 docker compose up
 ```
 
-`SECRET_KEY_BASE` has no default. It signs admin and customer API tokens, secret API keys and file URLs, so anyone who knows it controls the store. `docker compose up` stops with an error until it is set, and the application refuses to start with an example value or one shorter than 30 characters.
+`SECRET_KEY_BASE` has no default. It signs admin and customer API tokens, secret API keys and file URLs, so anyone who knows it controls the store. `docker compose up` stops with an error until it is set.
 
 The API then listens on <http://localhost:3000> and the Admin Dashboard on <http://localhost:3000/dashboard>.
 
