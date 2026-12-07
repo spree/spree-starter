@@ -56,7 +56,13 @@ RUN mkdir -p /rails-src /dashboard-src /seller-dashboard-src && \
 # configuration). Your apps/dashboard when the context has one, the stock
 # template otherwise. Only dist/ reaches the final image; the Node toolchain
 # never does.
-FROM docker.io/library/node:$NODE_VERSION-slim AS dashboard
+FROM docker.io/library/node:$NODE_VERSION-slim AS node-build
+# The pnpm each app pins in package.json's packageManager (version only — the
+# +sha512 suffix is Corepack's), installed with npm rather than Corepack, which
+# Node.js 25 and newer no longer ship. An app without a pin gets pnpm 12.
+ENV PNPM_PIN="(/^pnpm@([^+]+)/.exec(require('./package.json').packageManager || '') || [])[1] || '12'"
+
+FROM node-build AS dashboard
 ARG SPREE_CLI_VERSION
 
 WORKDIR /dashboard
@@ -65,17 +71,19 @@ COPY --from=ctx /dashboard-src /dashboard
 # drift between package.json and the lockfile fails loudly instead of
 # silently re-resolving inside the image). The stock template ships no
 # lockfile, so it resolves fresh.
-RUN corepack enable pnpm && \
-  if [ -f .spree-custom-app ]; then \
-    pnpm install --frozen-lockfile; \
-  else \
+RUN if [ ! -f .spree-custom-app ]; then \
     npm pack "@spree/cli@${SPREE_CLI_VERSION}" --pack-destination /tmp && \
     tar -xzf /tmp/spree-cli-*.tgz -C /tmp && \
     if [ ! -d /tmp/package/dist/templates/dashboard-starter ]; then \
       echo "@spree/cli@${SPREE_CLI_VERSION} ships no dashboard template — raise SPREE_CLI_VERSION." >&2; \
       exit 1; \
     fi && \
-    cp -r /tmp/package/dist/templates/dashboard-starter/. . && \
+    cp -r /tmp/package/dist/templates/dashboard-starter/. .; \
+  fi && \
+  npm install -g --no-audit --no-fund "pnpm@$(node -p "$PNPM_PIN")" && \
+  if [ -f .spree-custom-app ]; then \
+    pnpm install --frozen-lockfile; \
+  else \
     pnpm install; \
   fi && \
   VITE_BASE_PATH=/dashboard/ pnpm build
@@ -85,22 +93,24 @@ RUN corepack enable pnpm && \
 # always built: a store that runs no marketplace simply never links to
 # /sellers, and keeping the stages symmetrical means a marketplace never
 # discovers at deploy time that its panel was left out of the image.
-FROM docker.io/library/node:$NODE_VERSION-slim AS seller-dashboard
+FROM node-build AS seller-dashboard
 ARG SPREE_CLI_VERSION
 
 WORKDIR /seller-dashboard
 COPY --from=ctx /seller-dashboard-src /seller-dashboard
-RUN corepack enable pnpm && \
-  if [ -f .spree-custom-app ]; then \
-    pnpm install --frozen-lockfile; \
-  else \
+RUN if [ ! -f .spree-custom-app ]; then \
     npm pack "@spree/cli@${SPREE_CLI_VERSION}" --pack-destination /tmp && \
     tar -xzf /tmp/spree-cli-*.tgz -C /tmp && \
     if [ ! -d /tmp/package/dist/templates/seller-dashboard-starter ]; then \
       echo "@spree/cli@${SPREE_CLI_VERSION} ships no seller-panel template — raise SPREE_CLI_VERSION." >&2; \
       exit 1; \
     fi && \
-    cp -r /tmp/package/dist/templates/seller-dashboard-starter/. . && \
+    cp -r /tmp/package/dist/templates/seller-dashboard-starter/. .; \
+  fi && \
+  npm install -g --no-audit --no-fund "pnpm@$(node -p "$PNPM_PIN")" && \
+  if [ -f .spree-custom-app ]; then \
+    pnpm install --frozen-lockfile; \
+  else \
     pnpm install; \
   fi && \
   VITE_BASE_PATH=/sellers/ pnpm build
