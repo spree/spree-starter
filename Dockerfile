@@ -2,7 +2,7 @@
 # check=error=true
 
 ARG RUBY_VERSION=4.0.10
-ARG NODE_VERSION=22
+ARG NODE_VERSION=26
 # CLI release line the stock dashboard and seller-panel templates are
 # extracted from (only used when the build context has no apps/dashboard or
 # apps/seller-dashboard). Caret-pinned so template fixes in CLI minors/patches
