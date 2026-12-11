@@ -904,7 +904,7 @@ DEPENDENCIES
   cloudflare-rails
   debug
   dotenv-rails
-  image_processing (~> 1.2)
+  image_processing
   lograge
   mission_control-jobs
   pg (~> 1.1)
