@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_181273) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -242,6 +242,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.index ["key"], name: "index_solid_queue_semaphores_on_key", unique: true
   end
 
+  create_table "spree_activities", force: :cascade do |t|
+    t.string "subject_type", null: false
+    t.bigint "subject_id", null: false
+    t.string "kind", null: false
+    t.string "category", null: false
+    t.string "actor_type"
+    t.bigint "actor_id"
+    t.bigint "order_change_id"
+    t.text "body"
+    t.jsonb "details"
+    t.datetime "created_at", null: false
+    t.datetime "edited_at"
+    t.index ["actor_type", "actor_id"], name: "index_spree_activities_on_actor"
+    t.index ["order_change_id"], name: "index_spree_activities_on_order_change_id"
+    t.index ["subject_type", "subject_id", "created_at"], name: "index_spree_activities_on_subject_and_created_at"
+  end
+
   create_table "spree_addresses", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -344,6 +361,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.jsonb "scopes"
     t.bigint "channel_id"
     t.string "created_by_ip_address"
+    t.boolean "server_side", default: true, null: false
     t.index ["channel_id"], name: "index_spree_api_keys_on_channel_id"
     t.index ["created_by_type", "created_by_id"], name: "index_spree_api_keys_on_created_by"
     t.index ["key_type"], name: "index_spree_api_keys_on_key_type"
@@ -352,6 +370,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.index ["store_id"], name: "index_spree_api_keys_on_store_id"
     t.index ["token"], name: "index_spree_api_keys_on_token", unique: true, where: "(token IS NOT NULL)"
     t.index ["token_digest"], name: "index_spree_api_keys_on_token_digest", unique: true
+  end
+
+  create_table "spree_business_entities", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.bigint "address_id"
+    t.string "name", null: false
+    t.string "registration_number"
+    t.boolean "default", default: false, null: false
+    t.jsonb "preferences"
+    t.jsonb "metadata"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["address_id"], name: "index_spree_business_entities_on_address_id"
+    t.index ["store_id", "default"], name: "index_spree_business_entities_on_store_id_and_default"
   end
 
   create_table "spree_calculators", force: :cascade do |t|
@@ -468,6 +500,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.text "description"
     t.integer "minimum_order_quantity"
     t.integer "order_multiple"
+    t.datetime "deleted_at"
+    t.index ["deleted_at"], name: "index_spree_catalogs_on_deleted_at"
     t.index ["store_id"], name: "index_spree_catalogs_on_store_id"
   end
 
@@ -507,6 +541,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.index ["rgt"], name: "index_spree_categories_on_rgt"
     t.index ["store_id"], name: "index_spree_categories_on_store_id"
     t.index ["taxonomy_id"], name: "index_taxons_on_taxonomy_id"
+  end
+
+  create_table "spree_category_publications", force: :cascade do |t|
+    t.bigint "category_id", null: false
+    t.bigint "channel_id", null: false
+    t.datetime "published_at"
+    t.datetime "unpublished_at"
+    t.boolean "announced", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["announced", "unpublished_at", "published_at"], name: "index_spree_category_publications_on_announcement"
+    t.index ["category_id", "channel_id"], name: "index_spree_category_publications_on_category_and_channel", unique: true
+    t.index ["channel_id"], name: "index_spree_category_publications_on_channel_id"
   end
 
   create_table "spree_category_translations", force: :cascade do |t|
@@ -608,6 +655,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.index ["store_id"], name: "index_spree_claims_on_store_id"
   end
 
+  create_table "spree_collection_exclusions", force: :cascade do |t|
+    t.bigint "collection_id", null: false
+    t.bigint "product_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["collection_id", "product_id"], name: "index_spree_collection_exclusions_on_collection_and_product", unique: true
+    t.index ["product_id"], name: "index_spree_collection_exclusions_on_product_id"
+  end
+
+  create_table "spree_collection_publications", force: :cascade do |t|
+    t.bigint "collection_id", null: false
+    t.bigint "channel_id", null: false
+    t.datetime "published_at"
+    t.datetime "unpublished_at"
+    t.boolean "announced", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["announced", "unpublished_at", "published_at"], name: "index_spree_collection_publications_on_announcement"
+    t.index ["channel_id"], name: "index_spree_collection_publications_on_channel_id"
+    t.index ["collection_id", "channel_id"], name: "index_spree_collection_publications_on_collection_and_channel", unique: true
+  end
+
   create_table "spree_collection_rules", force: :cascade do |t|
     t.bigint "collection_id", null: false
     t.string "type", null: false
@@ -615,6 +684,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.string "match_policy", default: "is_equal_to", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "preferences"
     t.index ["collection_id", "type"], name: "index_spree_collection_rules_on_collection_id_and_type"
     t.index ["collection_id"], name: "index_spree_collection_rules_on_collection_id"
   end
@@ -886,6 +956,36 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.index ["url"], name: "index_spree_custom_domains_on_url", unique: true
   end
 
+  create_table "spree_custom_field_choice_translations", force: :cascade do |t|
+    t.string "label"
+    t.string "locale", null: false
+    t.bigint "spree_custom_field_choice_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["locale"], name: "index_custom_field_choice_translations_on_locale"
+    t.index ["spree_custom_field_choice_id", "locale"], name: "index_custom_field_choice_translations_on_choice_and_locale", unique: true
+  end
+
+  create_table "spree_custom_field_choices", force: :cascade do |t|
+    t.bigint "custom_field_definition_id", null: false
+    t.string "value", null: false
+    t.string "label"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["custom_field_definition_id", "position"], name: "index_custom_field_choices_on_definition_and_position"
+  end
+
+  create_table "spree_custom_field_definition_translations", force: :cascade do |t|
+    t.string "label"
+    t.string "locale", null: false
+    t.bigint "spree_custom_field_definition_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["locale"], name: "index_custom_field_definition_translations_on_locale"
+    t.index ["spree_custom_field_definition_id", "locale"], name: "index_custom_field_definition_translations_on_def_and_locale", unique: true
+  end
+
   create_table "spree_custom_field_definitions", force: :cascade do |t|
     t.string "namespace", null: false
     t.string "key", null: false
@@ -896,14 +996,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.datetime "updated_at", null: false
     t.boolean "searchable"
     t.boolean "sortable"
-    t.boolean "storefront_visible", default: true, null: false
+    t.boolean "storefront_visible", default: false, null: false
     t.bigint "store_id", null: false
     t.string "filter_key", null: false
+    t.jsonb "validations"
+    t.boolean "collection_condition", default: false, null: false
+    t.boolean "storefront_writable", default: false, null: false
     t.index ["namespace", "key"], name: "index_spree_custom_field_definitions_on_namespace_and_key"
     t.index ["resource_type"], name: "index_spree_custom_field_definitions_on_resource_type"
     t.index ["store_id", "resource_type", "filter_key"], name: "index_custom_field_definitions_on_store_and_filter_key", unique: true
     t.index ["store_id", "resource_type", "namespace", "key"], name: "index_custom_field_definitions_on_store_and_key", unique: true
     t.index ["store_id"], name: "index_spree_custom_field_definitions_on_store_id"
+  end
+
+  create_table "spree_custom_field_translations", force: :cascade do |t|
+    t.text "value"
+    t.string "locale", null: false
+    t.bigint "spree_custom_field_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["locale"], name: "index_custom_field_translations_on_locale"
+    t.index ["spree_custom_field_id", "locale"], name: "index_custom_field_translations_on_custom_field_and_locale", unique: true
   end
 
   create_table "spree_custom_fields", force: :cascade do |t|
@@ -1319,6 +1432,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.decimal "original_additional_tax_total", precision: 19, scale: 4, default: "0.0", null: false
     t.decimal "new_included_tax_total", precision: 19, scale: 4, default: "0.0", null: false
     t.decimal "new_additional_tax_total", precision: 19, scale: 4, default: "0.0", null: false
+    t.integer "resellable_quantity", default: 0, null: false
     t.index ["exchange_id"], name: "index_spree_exchange_line_items_on_exchange_id"
     t.index ["fulfillment_item_id"], name: "index_spree_exchange_line_items_on_fulfillment_item_id"
     t.index ["line_item_id"], name: "index_spree_exchange_line_items_on_line_item_id"
@@ -1495,6 +1609,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.index ["store_id"], name: "index_spree_gift_card_batches_on_store_id"
   end
 
+  create_table "spree_gift_card_recipients", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.bigint "line_item_id", null: false
+    t.string "email", null: false
+    t.string "name"
+    t.text "message"
+    t.datetime "send_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["line_item_id"], name: "index_spree_gift_card_recipients_on_line_item_id", unique: true
+    t.index ["store_id", "email"], name: "index_spree_gift_card_recipients_on_store_id_and_email"
+  end
+
   create_table "spree_gift_cards", force: :cascade do |t|
     t.bigint "store_id", null: false
     t.bigint "customer_id"
@@ -1510,11 +1637,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.datetime "redeemed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "line_item_id"
     t.index ["code"], name: "index_spree_gift_cards_on_code", unique: true
     t.index ["created_by_id"], name: "index_spree_gift_cards_on_created_by_id"
     t.index ["customer_id"], name: "index_spree_gift_cards_on_customer_id"
     t.index ["expires_at"], name: "index_spree_gift_cards_on_expires_at"
     t.index ["gift_card_batch_id"], name: "index_spree_gift_cards_on_gift_card_batch_id"
+    t.index ["line_item_id"], name: "index_spree_gift_cards_on_line_item_id"
     t.index ["redeemed_at"], name: "index_spree_gift_cards_on_redeemed_at"
     t.index ["status"], name: "index_spree_gift_cards_on_status"
     t.index ["store_id"], name: "index_spree_gift_cards_on_store_id"
@@ -1574,6 +1703,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.index ["user_id"], name: "index_spree_imports_on_user_id"
   end
 
+  create_table "spree_integration_logs", force: :cascade do |t|
+    t.bigint "integration_id", null: false
+    t.string "operation", null: false
+    t.integer "status"
+    t.string "error"
+    t.integer "duration_ms", default: 0, null: false
+    t.jsonb "request"
+    t.jsonb "response"
+    t.datetime "created_at", null: false
+    t.index ["created_at"], name: "index_spree_integration_logs_on_created_at"
+    t.index ["integration_id", "created_at"], name: "index_spree_integration_logs_on_integration_id_and_created_at"
+  end
+
   create_table "spree_integrations", force: :cascade do |t|
     t.bigint "store_id", null: false
     t.string "type", null: false
@@ -1613,6 +1755,67 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.index ["role_id"], name: "index_spree_invitations_on_role_id"
     t.index ["status"], name: "index_spree_invitations_on_status"
     t.index ["token"], name: "index_spree_invitations_on_token", unique: true
+  end
+
+  create_table "spree_invoice_requests", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.bigint "order_id", null: false
+    t.bigint "customer_id"
+    t.bigint "billing_address_id"
+    t.bigint "invoice_id"
+    t.string "status", null: false
+    t.string "company_name"
+    t.string "tax_id"
+    t.jsonb "metadata"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["billing_address_id"], name: "index_spree_invoice_requests_on_billing_address_id"
+    t.index ["customer_id"], name: "index_spree_invoice_requests_on_customer_id"
+    t.index ["invoice_id"], name: "index_spree_invoice_requests_on_invoice_id"
+    t.index ["order_id"], name: "idx_spree_invoice_requests_on_open_order", unique: true, where: "((status)::text = 'open'::text)"
+    t.index ["order_id"], name: "index_spree_invoice_requests_on_order_id"
+    t.index ["store_id"], name: "index_spree_invoice_requests_on_store_id"
+  end
+
+  create_table "spree_invoice_sequences", force: :cascade do |t|
+    t.bigint "business_entity_id", null: false
+    t.string "kind", null: false
+    t.string "period", null: false
+    t.bigint "value", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["business_entity_id", "kind", "period"], name: "idx_spree_invoice_sequences_on_entity_kind_period", unique: true
+  end
+
+  create_table "spree_invoices", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.string "issuer_type", null: false
+    t.bigint "issuer_id", null: false
+    t.bigint "order_id"
+    t.bigint "seller_payout_id"
+    t.bigint "original_invoice_id"
+    t.string "uploaded_by_type"
+    t.bigint "uploaded_by_id"
+    t.string "kind", null: false
+    t.string "source", null: false
+    t.string "number", null: false
+    t.date "issued_on", null: false
+    t.date "supplied_on"
+    t.string "currency", null: false
+    t.decimal "net_total", precision: 19, scale: 4
+    t.decimal "tax_total", precision: 19, scale: 4
+    t.decimal "total", precision: 19, scale: 4, null: false
+    t.datetime "sent_at"
+    t.jsonb "metadata"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.jsonb "tax_summary"
+    t.jsonb "issuer_tax_identifiers"
+    t.index ["issuer_type", "issuer_id", "kind", "number"], name: "idx_spree_invoices_on_issuer_kind_and_number", unique: true
+    t.index ["order_id", "kind"], name: "index_spree_invoices_on_order_id_and_kind"
+    t.index ["original_invoice_id"], name: "index_spree_invoices_on_original_invoice_id"
+    t.index ["seller_payout_id"], name: "index_spree_invoices_on_seller_payout_id"
+    t.index ["store_id", "issued_on"], name: "index_spree_invoices_on_store_id_and_issued_on"
   end
 
   create_table "spree_line_items", force: :cascade do |t|
@@ -1706,6 +1909,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.datetime "updated_at", null: false
     t.datetime "deleted_at"
     t.string "tax_provider"
+    t.bigint "business_entity_id"
+    t.index ["business_entity_id"], name: "index_spree_markets_on_business_entity_id"
     t.index ["deleted_at"], name: "index_spree_markets_on_deleted_at"
     t.index ["store_id", "default"], name: "index_spree_markets_on_store_id_and_default", where: "(deleted_at IS NULL)"
     t.index ["store_id", "name"], name: "index_spree_markets_on_store_id_and_name", unique: true, where: "(deleted_at IS NULL)"
@@ -1734,6 +1939,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.decimal "focal_point_y", precision: 5, scale: 4
     t.string "external_video_url"
     t.bigint "store_id"
+    t.text "external_url"
     t.index ["media_type"], name: "index_spree_media_on_media_type"
     t.index ["position"], name: "index_spree_media_on_position"
     t.index ["store_id"], name: "index_spree_media_on_store_id"
@@ -1899,6 +2105,77 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.datetime "updated_at", null: false
     t.index ["store_id", "name"], name: "idx_order_cancellation_reasons_on_store_and_name", unique: true
     t.index ["store_id"], name: "index_spree_order_cancellation_reasons_on_store_id"
+  end
+
+  create_table "spree_order_change_actions", force: :cascade do |t|
+    t.bigint "order_change_id", null: false
+    t.string "kind", null: false
+    t.bigint "line_item_id"
+    t.bigint "variant_id"
+    t.bigint "fulfillment_id"
+    t.bigint "delivery_method_id"
+    t.bigint "discount_id"
+    t.integer "quantity"
+    t.string "label"
+    t.decimal "value", precision: 19, scale: 4
+    t.string "value_type"
+    t.decimal "amount", precision: 19, scale: 4
+    t.integer "position", default: 0, null: false
+    t.jsonb "metadata"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["delivery_method_id"], name: "index_spree_order_change_actions_on_delivery_method_id"
+    t.index ["discount_id"], name: "index_spree_order_change_actions_on_discount_id"
+    t.index ["fulfillment_id"], name: "index_spree_order_change_actions_on_fulfillment_id"
+    t.index ["line_item_id"], name: "index_spree_order_change_actions_on_line_item_id"
+    t.index ["order_change_id"], name: "index_spree_order_change_actions_on_order_change_id"
+    t.index ["variant_id"], name: "index_spree_order_change_actions_on_variant_id"
+  end
+
+  create_table "spree_order_changes", force: :cascade do |t|
+    t.bigint "order_id", null: false
+    t.string "requested_by_type"
+    t.bigint "requested_by_id"
+    t.string "confirmed_by_type"
+    t.bigint "confirmed_by_id"
+    t.string "canceled_by_type"
+    t.bigint "canceled_by_id"
+    t.bigint "return_id"
+    t.bigint "exchange_id"
+    t.bigint "claim_id"
+    t.string "status", null: false
+    t.datetime "requested_at"
+    t.datetime "confirmed_at"
+    t.datetime "canceled_at"
+    t.decimal "previous_total", precision: 10, scale: 2
+    t.decimal "new_total", precision: 10, scale: 2
+    t.jsonb "metadata"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["canceled_by_type", "canceled_by_id"], name: "index_spree_order_changes_on_canceled_by"
+    t.index ["claim_id"], name: "index_spree_order_changes_on_claim_id"
+    t.index ["confirmed_by_type", "confirmed_by_id"], name: "index_spree_order_changes_on_confirmed_by"
+    t.index ["exchange_id"], name: "index_spree_order_changes_on_exchange_id"
+    t.index ["order_id"], name: "index_spree_order_changes_on_order_id"
+    t.index ["order_id"], name: "index_spree_order_changes_one_open_per_order", unique: true, where: "((status)::text = ANY ((ARRAY['pending'::character varying, 'requested'::character varying])::text[]))"
+    t.index ["requested_by_type", "requested_by_id"], name: "index_spree_order_changes_on_requested_by"
+    t.index ["return_id"], name: "index_spree_order_changes_on_return_id"
+    t.index ["status"], name: "index_spree_order_changes_on_status"
+  end
+
+  create_table "spree_order_documents", force: :cascade do |t|
+    t.bigint "store_id", null: false
+    t.bigint "order_id", null: false
+    t.string "uploaded_by_type"
+    t.bigint "uploaded_by_id"
+    t.string "label", null: false
+    t.boolean "customer_visible", default: false, null: false
+    t.boolean "uploaded_by_customer", default: false, null: false
+    t.jsonb "metadata"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_spree_order_documents_on_order_id"
+    t.index ["store_id"], name: "index_spree_order_documents_on_store_id"
   end
 
   create_table "spree_order_groups", force: :cascade do |t|
@@ -2086,6 +2363,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.index ["transaction_id"], name: "index_spree_payment_capture_events_on_transaction_id"
   end
 
+  create_table "spree_payment_method_rules", force: :cascade do |t|
+    t.string "type", null: false
+    t.bigint "payment_method_id", null: false
+    t.jsonb "preferences"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["payment_method_id", "type"], name: "idx_payment_method_rules_uniqueness", unique: true
+    t.index ["payment_method_id"], name: "index_spree_payment_method_rules_on_payment_method_id"
+  end
+
   create_table "spree_payment_methods", force: :cascade do |t|
     t.string "type"
     t.string "name"
@@ -2211,6 +2498,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.jsonb "metadata"
     t.bigint "cart_id"
     t.bigint "order_group_id"
+    t.string "initiator"
+    t.string "failure_kind"
     t.index ["cart_id"], name: "index_spree_payments_on_cart_id"
     t.index ["created_at"], name: "index_spree_payments_on_created_at"
     t.index ["number"], name: "index_spree_payments_on_number", unique: true
@@ -2336,9 +2625,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.integer "position"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "source"
     t.index ["collection_id", "product_id"], name: "index_product_collections_on_collection_and_product", unique: true
     t.index ["collection_id"], name: "index_spree_product_collections_on_collection_id"
     t.index ["product_id"], name: "index_spree_product_collections_on_product_id"
+  end
+
+  create_table "spree_product_market_availabilities", force: :cascade do |t|
+    t.bigint "product_id", null: false
+    t.bigint "market_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["market_id"], name: "index_spree_product_market_availabilities_on_market_id"
+    t.index ["product_id", "market_id"], name: "index_spree_product_market_availabilities_on_product_and_market", unique: true
   end
 
   create_table "spree_product_option_types", force: :cascade do |t|
@@ -2369,6 +2668,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.datetime "unpublished_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "announced"
+    t.index ["announced", "unpublished_at", "published_at"], name: "index_spree_product_publications_on_announcement"
     t.index ["channel_id"], name: "index_spree_product_publications_on_channel_id"
     t.index ["product_id", "channel_id"], name: "index_spree_product_publications_on_product_and_channel", unique: true
     t.index ["product_id"], name: "index_spree_product_publications_on_product_id"
@@ -2479,13 +2780,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.integer "collections_count", default: 0, null: false
     t.bigint "product_type_id"
     t.bigint "seller_id"
+    t.string "market_availability"
+    t.boolean "gift_card", default: false, null: false
     t.index ["available_on"], name: "index_spree_products_on_available_on"
     t.index ["categories_count"], name: "index_spree_products_on_categories_count"
     t.index ["default_variant_id"], name: "index_spree_products_on_default_variant_id"
     t.index ["deleted_at"], name: "index_spree_products_on_deleted_at"
     t.index ["delivery_profile_id"], name: "index_spree_products_on_delivery_profile_id"
     t.index ["discontinue_on"], name: "index_spree_products_on_discontinue_on"
+    t.index ["gift_card"], name: "index_spree_products_on_gift_card"
     t.index ["make_active_at"], name: "index_spree_products_on_make_active_at"
+    t.index ["market_availability"], name: "index_spree_products_on_market_availability", where: "(market_availability IS NOT NULL)"
     t.index ["media_count"], name: "index_spree_products_on_media_count"
     t.index ["name"], name: "index_spree_products_on_name"
     t.index ["primary_media_id"], name: "index_spree_products_on_primary_media_id"
@@ -2553,6 +2858,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.index ["category_id", "promotion_rule_id"], name: "idx_on_category_id_promotion_rule_id_530c96f872", unique: true
     t.index ["category_id"], name: "index_spree_promotion_rule_categories_on_category_id"
     t.index ["promotion_rule_id"], name: "index_spree_promotion_rule_categories_on_promotion_rule_id"
+  end
+
+  create_table "spree_promotion_rule_collections", force: :cascade do |t|
+    t.bigint "promotion_rule_id", null: false
+    t.bigint "collection_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["collection_id"], name: "index_spree_promotion_rule_collections_on_collection_id"
+    t.index ["promotion_rule_id", "collection_id"], name: "index_promotion_rule_collections_on_rule_and_collection", unique: true
+    t.index ["promotion_rule_id"], name: "index_spree_promotion_rule_collections_on_promotion_rule_id"
   end
 
   create_table "spree_promotion_rule_users", force: :cascade do |t|
@@ -2818,6 +3133,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.datetime "updated_at", null: false
     t.decimal "included_tax_total", precision: 19, scale: 4, default: "0.0", null: false
     t.decimal "additional_tax_total", precision: 19, scale: 4, default: "0.0", null: false
+    t.integer "resellable_quantity", default: 0, null: false
     t.index ["fulfillment_item_id"], name: "index_spree_return_line_items_on_fulfillment_item_id"
     t.index ["line_item_id"], name: "index_spree_return_line_items_on_line_item_id"
     t.index ["return_id"], name: "index_spree_return_line_items_on_return_id"
@@ -2851,6 +3167,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "created_by_type"
+    t.string "refund_completion"
     t.index ["created_by_id"], name: "index_spree_returns_on_created_by_id"
     t.index ["created_by_type", "created_by_id"], name: "index_spree_returns_on_created_by_actor"
     t.index ["number"], name: "index_spree_returns_on_number", unique: true
@@ -3551,7 +3868,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_154337) do
     t.string "source"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["owner_type", "owner_id", "kind"], name: "index_spree_tax_identifiers_on_owner_and_kind", unique: true
+    t.index ["owner_type", "owner_id", "kind", "value"], name: "index_spree_tax_identifiers_on_owner_kind_and_value", unique: true
+    t.index ["owner_type", "owner_id", "kind"], name: "index_spree_tax_identifiers_on_owner_and_kind", unique: true, where: "((owner_type)::text <> 'Spree::BusinessEntity'::text)"
     t.index ["owner_type", "owner_id"], name: "index_spree_tax_identifiers_on_owner"
   end
 
