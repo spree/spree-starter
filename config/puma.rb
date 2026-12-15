@@ -42,12 +42,15 @@ plugin :tmp_restart
 # workers run as threads of that process rather than as forked processes,
 # which saves a few hundred MB of memory on small servers. Everywhere else they
 # fork: in development, running jobs would block code reloading and restarts,
-# and with WEB_CONCURRENCY above 1 they would run in the Puma master, which
-# forks the web workers. SOLID_QUEUE_SUPERVISOR_MODE (async or fork) overrides.
+# and with WEB_CONCURRENCY above 0 (Puma's cluster mode) they would run in the
+# Puma master, which forks the web workers. SOLID_QUEUE_SUPERVISOR_MODE (async
+# or fork) overrides. Deployments that hot-restart Puma (SIGUSR2 or
+# tmp/restart.txt) need fork: in async mode a restart that outlasts Solid
+# Queue's shutdown timeout exits Puma instead of restarting it.
 if ENV.fetch("SOLID_QUEUE_IN_PUMA", "true") == "true"
   plugin :solid_queue
 
-  single_production_process = ENV["RAILS_ENV"] == "production" && %w[0 1].include?(ENV.fetch("WEB_CONCURRENCY", "1"))
+  single_production_process = ENV["RAILS_ENV"] == "production" && ENV.fetch("WEB_CONCURRENCY", "0") == "0"
   solid_queue_mode ENV.fetch("SOLID_QUEUE_SUPERVISOR_MODE", single_production_process ? "async" : "fork").downcase
 end
 
