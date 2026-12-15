@@ -1,11 +1,12 @@
 default: &default
   adapter: postgresql
   encoding: unicode
-  # With the Solid Queue supervisor inside Puma (the default), this pool
-  # serves Puma's threads, the job worker threads, and ~3 Solid Queue
-  # internals (dispatcher, scheduler, supervisor):
-  #   pool = RAILS_MAX_THREADS + JOB_THREADS + JOB_IMAGE_THREADS + 3
-  pool: <%= Integer(ENV.fetch("RAILS_MAX_THREADS", 3)) + Integer(ENV.fetch("JOB_THREADS", 3)) + Integer(ENV.fetch("JOB_IMAGE_THREADS", 1)) + 3 %>
+  # With the Solid Queue supervisor inside Puma (the default), this one pool
+  # serves Puma's threads, the job worker threads, and the Solid Queue
+  # threads beside them: a poller per worker (2), the dispatcher, the
+  # scheduler, the supervisor, and one spare for heartbeats:
+  #   pool = RAILS_MAX_THREADS + JOB_THREADS + JOB_IMAGE_THREADS + 6
+  pool: <%= Integer(ENV.fetch("RAILS_MAX_THREADS", 3)) + Integer(ENV.fetch("JOB_THREADS", 3)) + Integer(ENV.fetch("JOB_IMAGE_THREADS", 1)) + 6 %>
 
 development:
   <<: *default

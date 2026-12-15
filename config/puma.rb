@@ -37,7 +37,15 @@ plugin :tmp_restart
 # Run the Solid Queue supervisor inside Puma: one process serves the web and
 # executes jobs. Set SOLID_QUEUE_IN_PUMA=false when splitting job processing
 # into a dedicated `bin/jobs` service (same image, no rebuild).
-plugin :solid_queue if ENV.fetch("SOLID_QUEUE_IN_PUMA", "true") == "true"
+#
+# Its dispatcher, scheduler and workers run as threads of the Puma process
+# rather than as forked processes, which saves a few hundred MB of memory on
+# small servers. Set SOLID_QUEUE_SUPERVISOR_MODE=fork to isolate them in
+# processes of their own again.
+if ENV.fetch("SOLID_QUEUE_IN_PUMA", "true") == "true"
+  plugin :solid_queue
+  solid_queue_mode ENV.fetch("SOLID_QUEUE_SUPERVISOR_MODE", "async")
+end
 
 # Specify the PID file. Defaults to tmp/pids/server.pid in development.
 # In other environments, only set the PID file if requested.
