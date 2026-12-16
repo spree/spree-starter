@@ -158,7 +158,7 @@ GEM
     base64 (0.3.0)
     bcrypt (3.1.22)
     benchmark (0.5.0)
-    bigdecimal (4.1.3)
+    bigdecimal (4.1.4)
     bindex (0.8.1)
     bootsnap (1.26.2)
       msgpack (~> 1.5)
@@ -184,7 +184,7 @@ GEM
       json
     countries (8.1.0)
       unaccent (~> 0.3)
-    crass (1.0.9)
+    crass (1.0.10)
     csv (3.3.7)
     database_cleaner (2.1.0)
       database_cleaner-active_record (>= 2, < 3)
@@ -358,7 +358,7 @@ GEM
       net-pop
       net-smtp
     marcel (1.2.1)
-    mcp (1.13.1)
+    mcp (1.14.0)
       json_schemer (>= 2.4)
     meilisearch (0.33.0)
       httparty (~> 0.24)
@@ -450,7 +450,7 @@ GEM
       opentelemetry-exporter-otlp-common (~> 0.3)
       opentelemetry-sdk (~> 1.10)
       opentelemetry-semantic_conventions
-    opentelemetry-exporter-otlp-common (0.5.0)
+    opentelemetry-exporter-otlp-common (0.6.0)
       google-protobuf (>= 3.18)
       googleapis-common-protos-types (~> 1.3)
       opentelemetry-api (~> 1.1)
@@ -606,11 +606,11 @@ GEM
       tsort
     receipts (3.0.2)
     regexp_parser (2.13.1)
-    reline (0.7.0)
-      io-console (~> 0.5)
+    reline (0.8.0)
+      io-console (~> 0.9)
     request_store (1.7.0)
       rack (>= 1.4)
-    rexml (3.4.7)
+    rexml (3.4.8)
     rspec-activemodel-mocks (1.3.0)
       activemodel (>= 3.0)
       activesupport (>= 3.0)
@@ -711,19 +711,19 @@ GEM
       fugit (~> 1.11)
       railties (>= 7.1)
       thor (>= 1.3.1)
-    spree (6.1.0)
-      spree_api (= 6.1.0)
-      spree_core (= 6.1.0)
-    spree_adyen (6.1.0)
+    spree (6.1.1)
+      spree_api (= 6.1.1)
+      spree_core (= 6.1.1)
+    spree_adyen (6.1.1)
       adyen-ruby-api-library (~> 12.0)
-      spree_core (= 6.1.0)
-    spree_api (6.1.0)
-      spree_core (= 6.1.0)
+      spree_core (= 6.1.1)
+    spree_api (6.1.1)
+      spree_core (= 6.1.1)
       typelizer (~> 0.15.0)
-    spree_avalara (6.1.0)
+    spree_avalara (6.1.1)
       avatax (>= 19.3)
-      spree_core (= 6.1.0)
-    spree_core (6.1.0)
+      spree_core (= 6.1.1)
+    spree_core (6.1.1)
       active_storage_validations (>= 1.3, < 4)
       acts-as-taggable-on
       acts_as_list (>= 0.8)
@@ -770,8 +770,8 @@ GEM
       validates_zipcode
       valvat (~> 2.0)
       wannabe_bool
-    spree_dashboard (6.1.0)
-      spree (= 6.1.0)
+    spree_dashboard (6.1.1)
+      spree (= 6.1.1)
     spree_dev_tools (1.0.1)
       awesome_print
       brakeman
@@ -796,19 +796,19 @@ GEM
       simplecov
       spree (>= 6.0.0.beta1)
       timecop
-    spree_easypost (6.1.0)
+    spree_easypost (6.1.1)
       easypost (~> 7.0)
-      spree_core (= 6.1.0)
-    spree_emails (6.1.0)
-      spree (= 6.1.0)
-    spree_mcp (6.1.0)
+      spree_core (= 6.1.1)
+    spree_emails (6.1.1)
+      spree (= 6.1.1)
+    spree_mcp (6.1.1)
       mcp (~> 1.5)
-      spree_api (= 6.1.0)
-      spree_core (= 6.1.0)
-    spree_meilisearch (6.1.0)
+      spree_api (= 6.1.1)
+      spree_core (= 6.1.1)
+    spree_meilisearch (6.1.1)
       meilisearch (>= 0.28)
-      spree_core (= 6.1.0)
-    spree_opentelemetry (6.1.0)
+      spree_core (= 6.1.1)
+    spree_opentelemetry (6.1.1)
       opentelemetry-exporter-otlp (~> 0.26)
       opentelemetry-instrumentation-action_mailer
       opentelemetry-instrumentation-action_pack
@@ -819,12 +819,12 @@ GEM
       opentelemetry-instrumentation-net_http
       opentelemetry-instrumentation-rack
       opentelemetry-sdk (~> 1.0)
-      spree_core (= 6.1.0)
-    spree_paypal_checkout (6.1.0)
+      spree_core (= 6.1.1)
+    spree_paypal_checkout (6.1.1)
       paypal-server-sdk (~> 2.4)
-      spree_core (= 6.1.0)
-    spree_stripe (6.1.0)
-      spree_core (= 6.1.0)
+      spree_core (= 6.1.1)
+    spree_stripe (6.1.1)
+      spree_core (= 6.1.1)
       stripe (>= 10.1, < 19)
     sqids (0.2.2)
     ssrf_filter (1.6.0)
@@ -832,7 +832,7 @@ GEM
       railties (>= 6.0.0)
     stringex (2.8.6)
     stripe (18.4.3)
-    strscan (3.1.9)
+    strscan (3.2.0)
     terminal-table (4.1.0)
       unicode-display_width (>= 1.1.1, < 4)
     thor (1.5.0)
@@ -861,7 +861,7 @@ GEM
     unicode-emoji (4.3.0)
     uri (1.1.3)
     useragent (0.16.11)
-    validates_zipcode (0.8.0)
+    validates_zipcode (0.8.1)
       activemodel (>= 8.0)
     valvat (2.0.1)
       rexml (>= 3.3.6, < 4.0.0)
@@ -969,7 +969,7 @@ CHECKSUMS
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bcrypt (3.1.22) sha256=1f0072e88c2d705d94aff7f2c5cb02eb3f1ec4b8368671e19112527489f29032
   benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
-  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+  bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
   bindex (0.8.1) sha256=7b1ecc9dc539ed8bccfc8cb4d2732046227b09d6f37582ff12e50a5047ceb17e
   bootsnap (1.26.2) sha256=f0d749dcda6bf5e3d324bc7e126009b2127d2b83db74273d8ded3b4c8e322bb7
   brakeman (8.1.1) sha256=a038d25ef911be910171222d2355e11ff5b5048cc4e2f08e7a4c11eccd4f418a
@@ -983,7 +983,7 @@ CHECKSUMS
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
   console (1.38.0) sha256=35b82f59130e95e9be6b832d9e539c8b3988fc192e4a8e9a86ab4922f44ad5de
   countries (8.1.0) sha256=4d6b318b8e906f1f769d5c021c13a418d33e917dc96ceb625a91d8e7ab2d192e
-  crass (1.0.9) sha256=5d39d4246b0b2d42abf3af08dde783c0d1015d3e7dbec0e764bbf0c61baa215c
+  crass (1.0.10) sha256=2265b74cc2ed5ebce23a0253fc51041ed37049bd48ad9669d330fd1b036306f1
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   database_cleaner (2.1.0) sha256=1dcba26e3b1576da692fc6bac10136a4744da5bcc293d248aae19640c65d89cd
   database_cleaner-active_record (2.2.2) sha256=88296b9f3088c31f7c0d4fcec10f68e4b71c96698043916de59b04debec10388
@@ -1061,7 +1061,7 @@ CHECKSUMS
   loofah (2.25.3) sha256=545f14eef0cc2a7de80df560530d593232b7c07e515c5c4e37532d9cb5b0185c
   mail (2.9.1) sha256=06574eca475253d6c18145dd70af80d0eb970182d55053497c5f4d797ea160e8
   marcel (1.2.1) sha256=1678e9360e32f9eafa917c80029e2f6d10b2715c66a4b87b6d0da9b9cd1f859f
-  mcp (1.13.1) sha256=3039afe5da1b4d76f222db2336eb91458495099ccb4bbc86e324e0d559ed4012
+  mcp (1.14.0) sha256=957baa22ead8a9cfd05bb9e27d1be2f1208804f24ee876ed96bad7884c4a3674
   meilisearch (0.33.0) sha256=a5d3c3f28cdc4394ee4f0f390efe158650f99cfb390fd073f44fc780a2aa41e2
   method_source (1.1.0) sha256=181301c9c45b731b4769bc81e8860e72f9161ad7d66dd99103c9ab84f560f5c5
   mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
@@ -1104,7 +1104,7 @@ CHECKSUMS
   opentelemetry-api (1.12.0) sha256=44f8cffd8a1020105c1bcccd58ad2cbb02c88a9c233b8a52df158d7ae612a071
   opentelemetry-common (0.25.2) sha256=c035d44987789356fe8feeeb870708b44fe7564ffc032dec7200c39da92a911d
   opentelemetry-exporter-otlp (0.37.1) sha256=30c54552d062afff9b5a2819cacf02ee574dfa7b3a6533268ea695b81379153c
-  opentelemetry-exporter-otlp-common (0.5.0) sha256=13d6872f2f404a7055f9d8455092583af3be2e307e7949101d93a48a20aeb103
+  opentelemetry-exporter-otlp-common (0.6.0) sha256=8bbb898e2d7a294aeac004e48fcd991117c8af81920e9cf4e1811f86decd141b
   opentelemetry-instrumentation-action_mailer (0.8.1) sha256=2f2784ca41de0f284b4e3339181cf2ed24ce4e1dfc2751355f0939fcd0872b09
   opentelemetry-instrumentation-action_pack (0.19.0) sha256=c49724f27bf7a658c023119a1fb7cfed3ed282acda62ffdde168c8e9103f05da
   opentelemetry-instrumentation-active_job (0.13.0) sha256=42da156924bbabdaca6268be1e46963a04829bd0b2b82fc6e368597a3525cde2
@@ -1166,9 +1166,9 @@ CHECKSUMS
   rdoc (8.1.0) sha256=befc37880a5cfd36dcb176c748b5fd5ee39dd3536a75e81824e4972ce230f60a
   receipts (3.0.2) sha256=369dcd25ac826cd0f2c818f691d56f9ee2b0df789fc89f62759b9956e87cb3ae
   regexp_parser (2.13.1) sha256=5aedb6b7c35688f51e86eef17a15374dfd287c83f4ca644b2c5f3ec50a33b44b
-  reline (0.7.0) sha256=5b012d8e55dbf9d450f12bde2cf7d15ff546ae80b3f8f3b30e570d431815583d
+  reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
   request_store (1.7.0) sha256=e1b75d5346a315f452242a68c937ef8e48b215b9453a77a6c0acdca2934c88cb
-  rexml (3.4.7) sha256=b54f660eccf6bde386725e01292b2e9552d522a14750021034656444b8f31618
+  rexml (3.4.8) sha256=bea035564803d2b68ec88d389c0adfc04f425ce1367b10e50b6eda70622ad5ee
   rspec-activemodel-mocks (1.3.0) sha256=b51b111b726370a20a2103a8a6851296783a70d2b0bd0287bfa24d293f58d76e
   rspec-core (3.13.7) sha256=c64ff16d9788119805cbc6a3f4b6d87cc22417c2d25976a3330de136896b5469
   rspec-expectations (3.13.6) sha256=bf538ca6d367ff5b0d85a87fdb5c0c6038f2cd1308a0eeba07476caa02d22f35
@@ -1196,26 +1196,26 @@ CHECKSUMS
   solid_cable (4.1.0) sha256=828e3d509207b82b4f05f4e9c85f696994710679b52d511aa7f97ebd212d3226
   solid_cache (1.0.10) sha256=bc05a2fb3ac78a6f43cbb5946679cf9db67dd30d22939ededc385cb93e120d41
   solid_queue (1.7.2) sha256=a22685e1d2ee14ce7b4e5d4592c9d8e837951884c51555609dee58679ed03325
-  spree (6.1.0) sha256=67c585bab7b816e9b1387438006571e48d0a7dffcafc47cdf8f63550a46ee913
-  spree_adyen (6.1.0) sha256=65247ee7e2bcff9a827ca7a7911ae3a65d00a9141966b055dfdd94cd45cb9c6d
-  spree_api (6.1.0) sha256=2d7e025c7fef0a6702730d1a4c557c2109bde95cc9e27b5220bc0ab5d5c4badd
-  spree_avalara (6.1.0) sha256=ac6791054e2ac00a59a5f1650b7dc8e17d3fb91e72a388df682b8e90872025c9
-  spree_core (6.1.0) sha256=74d8519fe90fdfcbd24fa6bf411bea7f5a426ac49efd8629c435a74be28c87fd
-  spree_dashboard (6.1.0) sha256=efe10bbb6641982cd769e293fa944cc620e901e70918c1c6023eebc5ae2bad11
+  spree (6.1.1) sha256=dca2f5462666c0f4bbe6df804edfe8a8d9f06ab0797bf9e28fc50ffd37cb5f56
+  spree_adyen (6.1.1) sha256=136e65d2a971e035015c1337b8da2ab8b8cccaf4f16740bc15d8b7e719a11f4c
+  spree_api (6.1.1) sha256=c32f8098f740c9e9ddb53e6d30cc180f48c71aaa07374586376964c86389c3af
+  spree_avalara (6.1.1) sha256=5cd7f9148bd4eccd3efa4520d506b3a0a3fcf1929eb6c6b840dbedf60a4e140f
+  spree_core (6.1.1) sha256=ba46192c6525f3f20a8df19a78ffc1c2dd9f5a1c3d1ac29579e2c860e3e68181
+  spree_dashboard (6.1.1) sha256=95a64d903af6fcee353ebb1cbad9c6da80f47f423e3ff8a59f3b4db608956013
   spree_dev_tools (1.0.1) sha256=c562cb3a8e7c88430f95dfa435cf7eff6156d7c6646dc4a27cd43edfb8020c26
-  spree_easypost (6.1.0) sha256=e6e5c88cfa119f06cd2f0c87dbd86001c0018a5f7af052b979f7b71c1bc707e5
-  spree_emails (6.1.0) sha256=6a11162e1edfd8ccfcf4a4e27eb3e6506f86aa4a62f7706de3c87b0f178ae314
-  spree_mcp (6.1.0) sha256=aadbfec92a8e969588480ede72d43f06383c69139aad216a4363bb09d81b640a
-  spree_meilisearch (6.1.0) sha256=289857329903cf11b0fe3d8aa5f8867ffb48d141f765d073ef1258da9d2d87e0
-  spree_opentelemetry (6.1.0) sha256=1c3ce0027ce146d6a1d939e0776973317cb0869c33b00f2259ee33a2e848f865
-  spree_paypal_checkout (6.1.0) sha256=9a80a55a56ef30c7a731f4d7bafe36be04648cbcb22066c27726539123b7ceb5
-  spree_stripe (6.1.0) sha256=1bc65251cabd2bee0c8ea9b0cbda6156bb3b381e3a01fc00771acfa2f03f88cc
+  spree_easypost (6.1.1) sha256=82c64598d8812d7320c4c2ed416198b8408ce925aea3ddf3e7094dee00ba49f1
+  spree_emails (6.1.1) sha256=47e7c2c43b521d8934b483418c287630c84f310270607d0e2572b4deeec6a19b
+  spree_mcp (6.1.1) sha256=825780bad28883ae8afc934d97fc774e9c6687909b5f03fe8e8737191ea03791
+  spree_meilisearch (6.1.1) sha256=01fb1af4cb0b380b281d8aeea235521eebf0c7fa7854bec24464e4a75692fbfa
+  spree_opentelemetry (6.1.1) sha256=8a341096a70c8b8f6052f9e92e40a40b715b43d11e0efc1114a3ffb2bc63f9a7
+  spree_paypal_checkout (6.1.1) sha256=da8e2369bddcebd56066bd972266166c6f81f9569c635cf077d79dd8628be92b
+  spree_stripe (6.1.1) sha256=373dc303153de2e29e261d51819d4a5ccfa6486cdea170b60c181f4f907e2665
   sqids (0.2.2) sha256=c2d31e0dfb6c32d17c10b59df059a299af93bef716d700ff70d77156df702d36
   ssrf_filter (1.6.0) sha256=78d15bc26d0385c931f46f12a9c1cbb90e6556bd96b95f25e5a5f786c8dcf999
   stimulus-rails (1.3.4) sha256=765676ffa1f33af64ce026d26b48e8ffb2e0b94e0f50e9119e11d6107d67cb06
   stringex (2.8.6) sha256=c7b382d2b2a47a1e1646f256df201c48d487d6296fbb289d76802f67f5e929c4
   stripe (18.4.3) sha256=12a57c2501c06880d8ac3bfce81c9ea0120ee8c92925284d011ca098e177127e
-  strscan (3.1.9) sha256=7a4ce10f896bad36a3cacf414b6e62cbfb86e0aa3ef22e5ab599e0102137b14d
+  strscan (3.2.0) sha256=602853681e6952472a74f79f3d50cdaac7dc23bdf658587d9505b8130af2f114
   terminal-table (4.1.0) sha256=420b206116f1c8c68719814100ed760c57c61e12ae250f973a904b55f45c3266
   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
   thruster (0.1.28) sha256=62672bb4588f49fa764f2e70db108a978818f8976f97ec3fd932d67c9e6b5e39
@@ -1235,7 +1235,7 @@ CHECKSUMS
   unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
   uri (1.1.3) sha256=7b986f923a60080ee7ca286604c8649f22a9f29a96792e1d18e72fab40cef1bc
   useragent (0.16.11) sha256=700e6413ad4bb954bb63547fa098dddf7b0ebe75b40cc6f93b8d54255b173844
-  validates_zipcode (0.8.0) sha256=0222a61b04926153be0a11c8972a33bd588d1ff42c9eb6ddcb6c8bfc919241bd
+  validates_zipcode (0.8.1) sha256=ca2bbea879f38a5c5ef28ff7c2bcbd1025e77681b5658086c6a93e0e59ea5dc4
   valvat (2.0.1) sha256=f148079e08bf290a7be4c1d30463c8ce44f3788260d724d33cdb43832575fc06
   wannabe_bool (0.7.1) sha256=838ef671066868424de888fb22eeae57c7012709aabd5d17141ea6fea964c61f
   web-console (4.3.0) sha256=e13b71301cdfc2093f155b5aa3a622db80b4672d1f2f713119cc7ec7ac6a6da4
