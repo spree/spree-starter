@@ -7,7 +7,9 @@
 # job threads share the process and its GVL with web requests, so more
 # threads trade web latency for job throughput). Raise it on a dedicated
 # `bin/jobs` worker, or scale with JOB_CONCURRENCY (worker process count,
-# the standard Rails knob) there.
+# the standard Rails knob) there. Inside a single production Puma process
+# the supervisor runs its workers as threads (config/puma.rb), so
+# JOB_CONCURRENCY has no effect there.
 #
 # Queues are polled in order: checkout-critical and operator-facing work
 # first, bulk catalog churn second, Active Storage housekeeping last. There is
