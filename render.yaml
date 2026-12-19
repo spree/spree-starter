@@ -31,6 +31,13 @@ services:
         generateValue: true
       - key: ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT
         generateValue: true
+      # Public host of your store, e.g. store.example.com. Every URL Spree
+      # generates uses it: image URLs, email links and the address AI
+      # assistants sign in at. Render asks for it on the first deploy; left
+      # empty, it falls back to <service>.onrender.com. Set it to your custom
+      # domain when you add one, or assistants connecting there are refused.
+      - key: SPREE_HOST
+        sync: false
       - key: RAILS_LOG_LEVEL
         value: info
       # /jobs dashboard HTTP Basic auth — password is generated; read it in
