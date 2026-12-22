@@ -49,6 +49,7 @@ default: &default
         - spree_tax_identifiers
         - spree_payouts
         - spree_data_requests
+        - spree_data_feeds
         - active_storage_purge
         - solid_queue_recurring
       threads: <%= ENV.fetch("JOB_THREADS", 3) %>
