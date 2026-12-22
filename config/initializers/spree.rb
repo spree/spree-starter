@@ -74,6 +74,7 @@ Spree.queues.api_keys = :spree_api_keys
 Spree.queues.categories = :spree_categories
 Spree.queues.collections = :spree_collections
 Spree.queues.coupon_codes = :spree_coupon_codes
+Spree.queues.data_feeds = :spree_data_feeds
 Spree.queues.data_requests = :spree_data_requests
 Spree.queues.events = :spree_events
 Spree.queues.exports = :spree_exports
