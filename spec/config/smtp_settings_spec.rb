@@ -24,9 +24,11 @@ RSpec.describe 'SMTP settings' do
         end
       end
 
-      it 'uses STARTTLS on port 587' do
-        expect(smtp_settings(environment, 'SMTP_PORT' => '587')).
-          to include(port: 587, tls: false, enable_starttls_auto: true)
+      %w[25 587].each do |port|
+        it "uses STARTTLS on port #{port}" do
+          expect(smtp_settings(environment, 'SMTP_PORT' => port)).
+            to include(port: port.to_i, tls: false, enable_starttls_auto: true)
+        end
       end
 
       it 'uses STARTTLS when no port is set' do
