@@ -5,10 +5,14 @@ Rails.application.configure do
   # Otherwise use Letter Opener to preview emails in the browser.
   if ENV["SMTP_HOST"].present?
     config.action_mailer.delivery_method = :smtp
+    smtp_port = ENV.fetch("SMTP_PORT", 1025).to_i
+    # Ports 465 and 2465 speak TLS from the first byte; other ports upgrade with STARTTLS.
+    implicit_tls = [ 465, 2465 ].include?(smtp_port)
     smtp_settings = {
       address:              ENV["SMTP_HOST"],
-      port:                 ENV.fetch("SMTP_PORT", 1025).to_i,
-      enable_starttls_auto: true
+      port:                 smtp_port,
+      tls:                  implicit_tls,
+      enable_starttls_auto: !implicit_tls
     }
     # Only request SMTP-AUTH when credentials are provided. Local mail catchers
     # (Mailpit, MailHog) accept anonymous delivery; requesting auth with a nil
